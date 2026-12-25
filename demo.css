@@ -1,0 +1,37 @@
+
+.project+.project{padding-top:32px;margin-top:35px}
+.demo{margin:19px 0 10px;border-radius:14px;background:#edf1f8;padding:18px;color:#172d54;--accent:#2856ce}
+.demo button{font:500 14px/1.35 Arial,sans-serif;color:inherit;border:1px solid transparent;border-radius:7px;padding:9px 13px;transition:background .2s}
+.demo button:hover{background:#284fbd12;text-decoration:none}
+.demo button[aria-pressed=true],.demo .run{background:var(--accent);color:white}
+.bar,.controls,.tabs,.readout{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bar,.readout{justify-content:space-between}
+.demo svg{width:100%;display:block;max-height:220px}
+.demo svg text{font:15px Arial,sans-serif;fill:currentColor}
+.demo .note{font-size:14px;line-height:1.5;min-height:3em;color:inherit;margin:10px 2px 0}
+.demo .run{margin-left:auto;min-width:80px}
+.demo small,.readout{font:12px monospace;letter-spacing:.04em}
+.scope{background:#10243d;color:#eaf6ff;--accent:#285fbd}
+.scope button:hover{background:#29476a}
+.scope button[aria-pressed=true]{background:#92f1db;color:#0e3046}
+.scope .readout{color:#94efdc;margin-bottom:10px}
+.scope input{flex:1;min-width:50px;accent-color:#87eddb;cursor:ew-resize}
+.scope svg{max-height:270px;margin:10px 0}
+.scope time{font:13px monospace;min-width:58px;text-align:right}
+.demo .active{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .active{animation:appear .4s ease-out}
+ .enter{animation:arrive .65s ease-out}
+ h3 a span{transition:transform .25s}h3 a:hover span{transform:translate(3px,-3px)}
+ @keyframes appear{from{opacity:.2;transform:translateY(5px)}}
+ @keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+}
+@media(max-width:620px){
+ .demo{padding:12px}.demo button{font-size:12px;padding:8px 7px}
+ .demo .run{min-width:58px}.tabs{gap:0}.demo small{font-size:10px}
+ .demo .note{font-size:13px;min-height:4.5em}
+ .demo .bar{gap:10px}.scope .bar{justify-content:center}
+ .readout{font-size:10px}.scope time{font-size:11px}
+}
+

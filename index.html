@@ -8,7 +8,7 @@
 @media(max-width:720px){nav{gap:13px}article,section{grid-template-columns:1fr;gap:20px}article{padding:42px 0 30px}figure{width:80%;margin:auto}.row{display:block}h3{font-size:21px}article p{font-size:17px}}
 .project img{width:100%;height:auto;display:block;margin:18px 0 10px}.project .links{display:flex;flex-wrap:wrap;gap:8px 20px;color:#254fc5;font-size:14px;margin-top:14px}#airtouch{scroll-margin-top:24px}#airtouch h3{font-size:32px}#airtouch small{display:block;margin-bottom:4px}.project .caption{font-size:14px}section>div{min-width:0}
 @media(max-width:600px){.project img{margin-top:12px}#airtouch h3{font-size:27px}}
-</style>
+</style><link rel="stylesheet" href="demo.css">
 <header><a href="#">YL<span>.</span></a><nav><a href="#projects"><bdi lang="en">Projects</bdi><bdi lang="zh">项目</bdi></a><a href="#education"><bdi lang="en">Education</bdi><bdi lang="zh">教育经历</bdi></a><button onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'"><bdi lang="en">中文</bdi><bdi lang="zh">EN</bdi></button></nav></header>
 <main><article><div><small>CITY UNIVERSITY OF HONG KONG</small><h1>Ye Li<span>.</span></h1>
 <p lang="en">I’m a graduate student at City University of Hong Kong. I work on gesture recognition and AI tools. My project <a class="link" href="#airtouch">AirTouch</a> explores how a webcam can distinguish a deliberate swipe from a tracking error.</p>
@@ -21,9 +21,9 @@
 <p lang="en">I built a two-finger swipe to open a menu in SAO Utils 2. When one hand leaves the frame and another appears lower down, the camera sees a sudden drop. AirTouch tracks hand identity across frames and discards the motion when the hand changes.</p>
 <p lang="zh">我用普通摄像头实现了双指下划呼出 SAO Utils 2 菜单。一个容易误判的情况是，一只手从画面上方消失，另一只手在下方出现。AirTouch 逐帧检查跟踪的是不是同一只手，换手时丢弃这段位移。</p>
 <a href="trace.svg"><img src="trace.svg" width="936" height="296" alt="Synthetic replay: downward swipe 1 event, upward swipe 0, hand swap 0"></a>
-<p class="caption" lang="en">The public version isolates the recognizer. In synthetic replays, a downward swipe triggered once. An upward swipe and a hand swap never triggered. Times mark frames in the replay. All 15 offline tests passed.</p>
-<p class="caption" lang="zh">公开版单独展示识别模块。合成轨迹回放中，下划触发 1 次，上划和换手均为 0 次。图中时间为回放时间点。15 项离线测试全部通过。</p>
-<div class="links"><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/CASE-STUDY.md"><bdi lang="en">Development notes ↗</bdi><bdi lang="zh">开发复盘 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/tests/test_state_machine.py"><bdi lang="en">Regression tests ↗</bdi><bdi lang="zh">回归测试 ↗</bdi></a></div></div>
+<p class="caption" lang="en">The public version isolates the recognizer. In synthetic replays, a downward swipe triggered once. An upward swipe and a hand swap never triggered. Drag the timeline to inspect a frame. Times refer to the simulation. All 15 offline tests passed.</p>
+<p class="caption" lang="zh">公开版单独展示识别模块。合成轨迹回放中，下划触发 1 次，上划和换手均为 0 次。拖动时间轴可逐帧查看，时间为模拟时间。15 项离线测试全部通过。</p>
+<div class="links"><a href="trace.svg"><bdi lang="en">Compare traces ↗</bdi><bdi lang="zh">轨迹对照图 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/CASE-STUDY.md"><bdi lang="en">Development notes ↗</bdi><bdi lang="zh">开发复盘 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/tests/test_state_machine.py"><bdi lang="en">Regression tests ↗</bdi><bdi lang="zh">回归测试 ↗</bdi></a></div></div>
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/duel-compass">Duel Compass<span>↗</span></a></h3>
 <p lang="en">An extension of ygo-ai that connects AI agents to card data, rulings and a local duel engine. Agents can trace rulings to their sources, analyze replays and test proposed moves in the simulator.</p><p lang="zh">基于 ygo-ai 扩展的游戏王工具集。智能体可以查询卡片、追溯裁定出处、分析对局录像，并在本地决斗引擎里验证操作。</p></div>
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/LinkStart">LinkStart<span>↗</span></a></h3>
@@ -39,12 +39,26 @@
 <footer>© Ye Li<a href="https://github.com/whiteball-shiro">github.com/whiteball-shiro ↗</a></footer>
 <script>
 const c=document.querySelector('canvas').getContext('2d')
+let angle=0
 function point(i,j){
  const x=i/3,y=j/3,r=Math.hypot(x,y)
- return [500+11*i-6*j,425+3*i+5.5*j-285*(r?Math.sin(r)/r:1)]
+ return [500+(11+angle)*i-(6-angle)*j,425+(3-angle/2)*i+(5.5+angle/2)*j-285*(r?Math.sin(r)/r:1)]
 }
 c.strokeStyle='#315fcb';c.fillStyle='#fafaf7';c.lineWidth=1.55
+function drawSurface(a){angle=a;c.clearRect(0,0,1000,800)
 for(let j=-27;j<27;j++)for(let i=-27;i<27;i++){
  c.beginPath();c.moveTo(...point(i,j));c.lineTo(...point(i+1,j));c.lineTo(...point(i+1,j+1));c.lineTo(...point(i,j+1));c.closePath();c.fill();c.stroke()
 }
-</script></html>
+}
+drawSurface(0)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const start=performance.now()
+ function glide(now){
+  const t=Math.min(1,(now-start)/1600)
+  drawSurface(-3*(1-t)**3)
+  if(t<1)requestAnimationFrame(glide)
+ }
+ requestAnimationFrame(glide)
+}
+</script>
+<script src="replay-data.js"></script><script src="demo.js"></script></html>
