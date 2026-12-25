@@ -25,11 +25,11 @@
 <p class="caption" lang="zh">公开版单独展示识别模块。合成轨迹回放中，下划触发 1 次，上划和换手均为 0 次。图中时间为回放时间点。15 项离线测试全部通过。</p>
 <div class="links"><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/CASE-STUDY.md"><bdi lang="en">Development notes ↗</bdi><bdi lang="zh">开发复盘 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/tests/test_state_machine.py"><bdi lang="en">Regression tests ↗</bdi><bdi lang="zh">回归测试 ↗</bdi></a></div></div>
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/duel-compass">Duel Compass<span>↗</span></a></h3>
-<p lang="en">An extension of ygo-ai that connects AI agents to card data, rulings and a local duel engine. Agents can trace a ruling to its source and test a play in the simulator.</p><p lang="zh">基于 ygo-ai 扩展的游戏王工具集。智能体可以查询卡片、追溯裁定出处，并在本地决斗引擎里验证操作。</p></div>
-<div class="project"><h3><a href="https://github.com/whiteball-shiro/blue-whale-agent">Blue Whale Agent<span>↗</span></a></h3>
-<p lang="en">A desktop companion that routes tasks between cloud and local models. It can translate text, summarize documents and create files in folders the user selects.</p><p lang="zh">一款能在云端和本地模型之间分配任务的桌面助手「大肥鱼」。它能翻译文本、总结文档，并在用户指定的目录中生成文件。</p></div>
+<p lang="en">An extension of ygo-ai that connects AI agents to card data, rulings and a local duel engine. Agents can trace rulings to their sources, analyze replays and test proposed moves in the simulator.</p><p lang="zh">基于 ygo-ai 扩展的游戏王工具集。智能体可以查询卡片、追溯裁定出处、分析对局录像，并在本地决斗引擎里验证操作。</p></div>
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/LinkStart">LinkStart<span>↗</span></a></h3>
-<p lang="en">A Windows unlock player. To keep the desktop from flashing on screen, a cover window stays in place until the player signals that its window is ready.</p><p lang="zh">一款 Windows 解锁短片播放器。为避免桌面在影片开始前一闪而过，遮罩窗口会等到播放器发出窗口就绪信号后再退场。</p></div>
+<p lang="en">A Windows sign-in and unlock player. A startup script waits up to 1.85 seconds for a cover window before letting Explorer start. The cover closes when the player signals that it has rendered its content.</p><p lang="zh">为减少 Windows 登录时桌面一闪而过的现象，登录脚本最多等待 1.85 秒，让遮罩窗口先于资源管理器就绪。解锁后，播放器发出内容已渲染的信号，遮罩才退场。</p></div>
+<div class="project"><h3><a href="https://github.com/whiteball-shiro/blue-whale-agent">Blue Whale Agent<span>↗</span></a></h3>
+<p lang="en">A desktop companion that routes tasks between cloud and local models. To fit text and image generation on one GPU, it stops the local language model, runs an image job in ComfyUI and then restores the language model.</p><p lang="zh">一款能在云端和本地模型之间分配任务的桌面助手「大肥鱼」。为让两种模型共用一张显卡，生图前先停止本地语言模型，待 ComfyUI 完成任务后再恢复语言模型。</p></div>
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/ai-launcher">AI Launcher<span>↗</span></a></h3>
 <p lang="en">A Windows launcher for AI clients that finds local apps and shortcuts, tracks running processes and brings existing windows back into focus.</p><p lang="zh">集中管理本机 AI 客户端的 Windows 启动器。它能扫描应用和快捷方式、跟踪进程状态，并将已经打开的窗口唤回前台。</p></div>
 </div></section>
