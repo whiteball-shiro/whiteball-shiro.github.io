@@ -19,7 +19,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 function panel(project,scope=false){
  const el=document.createElement('div')
  el.className='demo'+(scope?' scope':'')
- if(scope)project.querySelector('a[href="trace.svg"]').replaceWith(el)
+ if(scope)project.querySelector('.lab > a[href="trace.svg"]').replaceWith(el)
  else project.append(el)
  el.innerHTML='<div class="bar"><div class="tabs"></div><button class="run"></button></div><svg aria-hidden="true" viewBox="0 0 520 '+(scope?245:165)+'"></svg><div class="details"></div>'
  observer.observe(el)
@@ -149,5 +149,6 @@ diagrams.forEach((d,j)=>{
  refresh.push(render);render()
 })
 new MutationObserver(()=>refresh.forEach(f=>f())).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+
 
 

@@ -9,23 +9,33 @@
 .project img{width:100%;height:auto;display:block;margin:18px 0 10px}.project .links{display:flex;flex-wrap:wrap;gap:8px 20px;color:#254fc5;font-size:14px;margin-top:14px}#airtouch{scroll-margin-top:24px}#airtouch h3{font-size:32px}#airtouch small{display:block;margin-bottom:4px}.project .caption{font-size:14px}section>div{min-width:0}
 @media(max-width:600px){.project img{margin-top:12px}#airtouch h3{font-size:27px}}
 </style><link rel="stylesheet" href="demo.css">
-<header><a href="#">YL<span>.</span></a><nav><a href="#projects"><bdi lang="en">Projects</bdi><bdi lang="zh">项目</bdi></a><a href="#education"><bdi lang="en">Education</bdi><bdi lang="zh">教育经历</bdi></a><button onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'"><bdi lang="en">中文</bdi><bdi lang="zh">EN</bdi></button></nav></header>
-<main><article><div><small>CITY UNIVERSITY OF HONG KONG</small><h1>Ye Li<span>.</span></h1>
-<p lang="en">I’m a graduate student at City University of Hong Kong. I completed my undergraduate studies at Northwestern Polytechnical University and have worked as a research assistant.</p>
-<p lang="zh">我目前在香港城市大学读研，本科毕业于西北工业大学，曾担任科研助理。</p>
-<p lang="en">I’m interested in human–computer interaction and AI agents. I like to build and test prototypes inspired by problems I encounter in everyday computer use.</p>
-<p lang="zh">我对人机交互和 AI 智能体感兴趣，喜欢从日常使用电脑时遇到的问题出发，做出原型并亲自验证。</p>
-<a class="link" href="https://github.com/whiteball-shiro">GitHub ↗</a></div>
-<figure><canvas width="1000" height="800" aria-label="Sinc function"></canvas><figcaption>f(x, y) = sin(r) / r &nbsp; · &nbsp; r = √(x² + y²)</figcaption></figure></article>
-<section id="projects"><h2 lang="en">Selected projects</h2><h2 lang="zh">项目选集</h2><div>
-<div class="project" id="airtouch"><small>PYTHON · MEDIAPIPE · HCI</small>
-<h3><a href="https://github.com/whiteball-shiro/AirTouch">AirTouch<span>↗</span></a></h3>
-<p lang="en">I built a two-finger swipe to open a menu in SAO Utils 2. When one hand leaves the frame and another appears lower down, the camera sees a sudden drop. AirTouch tracks hand identity across frames and discards the motion when the hand changes.</p>
-<p lang="zh">我用普通摄像头实现了双指下划呼出 SAO Utils 2 菜单。一个容易误判的情况是，一只手从画面上方消失，另一只手在下方出现。AirTouch 逐帧检查跟踪的是不是同一只手，换手时丢弃这段位移。</p>
-<a href="trace.svg"><img src="trace.svg" width="936" height="296" alt="Synthetic replay: downward swipe 1 event, upward swipe 0, hand swap 0"></a>
-<p class="caption" lang="en">The public version isolates the recognizer. In synthetic replays, a downward swipe triggered once. An upward swipe and a hand swap never triggered. Drag the timeline to inspect a frame. Times refer to the simulation. All 15 offline tests passed.</p>
-<p class="caption" lang="zh">公开版单独展示识别模块。合成轨迹回放中，下划触发 1 次，上划和换手均为 0 次。拖动时间轴可逐帧查看，时间为模拟时间。15 项离线测试全部通过。</p>
-<div class="links"><a href="trace.svg"><bdi lang="en">Compare traces ↗</bdi><bdi lang="zh">轨迹对照图 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/CASE-STUDY.md"><bdi lang="en">Development notes ↗</bdi><bdi lang="zh">开发复盘 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/tests/test_state_machine.py"><bdi lang="en">Regression tests ↗</bdi><bdi lang="zh">回归测试 ↗</bdi></a></div></div>
+<link rel="stylesheet" href="feature.css">
+<header><a href="#">Ye Li<span>.</span></a><nav><a href="#airtouch">AirTouch</a><a href="#projects"><bdi lang="en">Projects</bdi><bdi lang="zh">项目</bdi></a><a href="#education"><bdi lang="en">Education</bdi><bdi lang="zh">教育经历</bdi></a><a href="https://github.com/whiteball-shiro">GitHub ↗</a><button onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'"><bdi lang="en">中文</bdi><bdi lang="zh">EN</bdi></button></nav></header>
+<main>
+<div class="project" id="airtouch">
+<div class="lead"><div><small>FEATURED PROJECT &nbsp; / &nbsp; WINDOWS</small><h1>AirTouch</h1></div>
+<div><p lang="en">Control a Windows desktop with a webcam. Move the pointer, pinch to click, or switch to gesture mode to navigate a menu.</p>
+<p lang="zh">用一只普通摄像头隔空操作 Windows 桌面。移动手势光标、捏合点击，或切换到纯手势模式操控菜单。</p>
+<div class="links"><a href="https://github.com/whiteball-shiro/AirTouch">GitHub ↗</a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/WINDOWS.md"><bdi lang="en">Windows setup ↗</bdi><bdi lang="zh">安装与运行 ↗</bdi></a></div></div></div>
+<div id="stage">
+<div class="choices"></div>
+<div class="screens"><div><small id="inputTitle"></small><svg viewBox="0 0 360 250" aria-hidden="true"></svg></div><div><small id="outputTitle"></small><svg viewBox="0 0 360 250" aria-hidden="true"></svg></div></div>
+<div class="player"><button id="play"></button><input id="seek" type="range" min="0" max="1000" step="1" value="0"><button id="next"></button></div>
+<div class="explain"><strong></strong><div></div></div>
+</div>
+<div class="credit"><p lang="en">Illustrated interactions · The original menu and theme come from SAO Utils 2. AirTouch recognizes gestures and passes commands to the host. This page uses no camera.</p><p lang="zh">交互示意 · 原版菜单与主题由 SAO Utils 2 提供，AirTouch 负责识别手势并传递指令。网页不调用摄像头。</p></div>
+<div class="lab"><div><small>01 — 12 &nbsp; / &nbsp; SYNTHETIC FRAMES</small>
+<h2 lang="en">What counts as a swipe?</h2><h2 lang="zh">怎样才算一次下划？</h2>
+<p lang="en">Compare a downward swipe with an upward motion and a change of hand. Only the continuous downward swipe triggers the menu in these three tests.</p>
+<p lang="zh">比较下划、上划和中途换手的三组输入。在这三组测试里，只有同一只手连续下划才触发菜单。</p>
+<p class="caption" lang="en">Scrub through 12 frames from the recognizer’s synthetic replay. The clock shows simulated time, not response latency.</p>
+<p class="caption" lang="zh">拖动滑块查看识别程序输出的 12 帧合成回放。时间轴显示模拟时间，不能用来衡量响应延迟。</p>
+<div class="links"><a href="trace.svg"><bdi lang="en">Compare traces ↗</bdi><bdi lang="zh">轨迹对照图 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/CASE-STUDY.md"><bdi lang="en">Development notes ↗</bdi><bdi lang="zh">开发复盘 ↗</bdi></a><a href="https://github.com/whiteball-shiro/AirTouch/blob/main/tests/test_state_machine.py"><bdi lang="en">Regression tests ↗</bdi><bdi lang="zh">回归测试 ↗</bdi></a></div>
+</div><a href="trace.svg"><img src="trace.svg" alt="Synthetic swipe comparison"></a></div>
+<details><summary><bdi lang="en">Design, implementation &amp; testing</bdi><bdi lang="zh">交互设计、开发与测试</bdi></summary>
+<p lang="en">I defined the gestures, tested them in daily use and guided revisions when tracking failed or inputs conflicted. AI coding agents including Codex wrote most of the implementation and tests. The repository reports 321 Python tests and 11 offscreen Qt tests. These cover logic and simulations, not real-world accuracy.</p>
+<p lang="zh">我定义手势，在日常使用中排查跟踪丢失和输入冲突，比较方案并决定修改方向。包括 Codex 在内的 AI 编程智能体完成了大部分实现和测试代码。仓库记录了 321 项 Python 测试和 11 项 Qt 离屏测试，覆盖逻辑和模拟场景，不能据此推算真人识别率。</p></details></div>
+<section id="projects"><h2 lang="en">Other Selected Projects</h2><h2 lang="zh">其他精选项目</h2><div class="others">
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/duel-compass">Duel Compass<span>↗</span></a></h3>
 <p lang="en">An extension of ygo-ai that connects AI agents to card data, rulings and a local duel engine. Agents can trace rulings to their sources, analyze replays and test proposed moves in the simulator.</p><p lang="zh">基于 ygo-ai 扩展的游戏王工具集。智能体可以查询卡片、追溯裁定出处、分析对局录像，并在本地决斗引擎里验证操作。</p></div>
 <div class="project"><h3><a href="https://github.com/whiteball-shiro/LinkStart">LinkStart<span>↗</span></a></h3>
@@ -39,28 +49,4 @@
 <div class="row"><h3 lang="en">City University of Hong Kong</h3><h3 lang="zh">香港城市大学</h3><p lang="en">Graduate studies</p><p lang="zh">研究生</p></div>
 <div class="row"><h3 lang="en">Northwestern Polytechnical University</h3><h3 lang="zh">西北工业大学</h3><p lang="en">Undergraduate studies</p><p lang="zh">本科</p></div></div></section></main>
 <footer>© Ye Li<a href="https://github.com/whiteball-shiro">github.com/whiteball-shiro ↗</a></footer>
-<script>
-const c=document.querySelector('canvas').getContext('2d')
-let angle=0
-function point(i,j){
- const x=i/3,y=j/3,r=Math.hypot(x,y)
- return [500+(11+angle)*i-(6-angle)*j,425+(3-angle/2)*i+(5.5+angle/2)*j-285*(r?Math.sin(r)/r:1)]
-}
-c.strokeStyle='#315fcb';c.fillStyle='#fafaf7';c.lineWidth=1.55
-function drawSurface(a){angle=a;c.clearRect(0,0,1000,800)
-for(let j=-27;j<27;j++)for(let i=-27;i<27;i++){
- c.beginPath();c.moveTo(...point(i,j));c.lineTo(...point(i+1,j));c.lineTo(...point(i+1,j+1));c.lineTo(...point(i,j+1));c.closePath();c.fill();c.stroke()
-}
-}
-drawSurface(0)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const start=performance.now()
- function glide(now){
-  const t=Math.min(1,(now-start)/1600)
-  drawSurface(-3*(1-t)**3)
-  if(t<1)requestAnimationFrame(glide)
- }
- requestAnimationFrame(glide)
-}
-</script>
-<script src="replay-data.js"></script><script src="demo.js"></script></html>
+<script src="replay-data.js"></script><script src="demo.js"></script><script src="feature.js"></script></html>
