@@ -60,3 +60,8 @@ details{padding:16px 0 30px}summary{font-size:15px}
  .choices{gap:3px}#stage .choices button{padding:8px 7px}
  .others .demo button{font-size:12px;padding:8px 6px}
 }
+.intro{padding:30px 0 26px;border-bottom:1px solid #d6dfea}
+.intro p{font-size:16px;line-height:1.55}
+.intro p:nth-child(odd){font:normal clamp(21px,2.1vw,27px)/1.35 Georgia,serif;color:#182c49;letter-spacing:-.018em;margin-bottom:6px}
+.lead{padding-top:26px}
+@media(max-width:720px){.intro{padding:20px 0}.intro p{font-size:14px}.intro p:nth-child(odd){font-size:20px}.lead{padding-top:20px}}
