@@ -65,3 +65,32 @@ details{padding:16px 0 30px}summary{font-size:15px}
 .intro p:nth-child(odd){font:normal clamp(21px,2.1vw,27px)/1.35 Georgia,serif;color:#182c49;letter-spacing:-.018em;margin-bottom:6px}
 .lead{padding-top:26px}
 @media(max-width:720px){.intro{padding:20px 0}.intro p{font-size:14px}.intro p:nth-child(odd){font-size:20px}.lead{padding-top:20px}}
+body{background:linear-gradient(180deg,#edf5ff 0,#fafbfd 420px,#f6f8fc 100%);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.intro{position:relative;padding:34px 0}
+.intro p{max-width:65%}
+.intro em{font-style:normal;color:#214e97}
+.wave{position:absolute;width:32%;height:100%;top:0;right:0;pointer-events:none}
+header>a{letter-spacing:-1.5px}
+nav button{border-radius:20px;padding:5px 12px;background:#ffffff90}
+nav a:hover,.links a:hover{text-decoration:none;color:#215ab7}
+.lead .links a:first-child:hover{color:white;background:#275397}
+#stage{background:radial-gradient(ellipse at 78% 46%,#154763,transparent 58%),linear-gradient(120deg,#0b1c33,#102c47);box-shadow:0 18px 38px -22px #16396182}
+#stage .choices button{border-radius:22px}
+#stage .choices [aria-pressed=true]{box-shadow:0 0 20px #69ead322}
+.screens>div+div{background:radial-gradient(#8ac7de26 .8px,transparent 1px) center/20px 20px}
+.credit p{margin-top:20px}
+.others{gap:24px}
+.others .project{padding:22px;background:white;border:1px solid #dfe6f0;border-radius:18px;box-shadow:0 6px 20px #1f426106}
+.stack{font:11px monospace;color:#3f6289;letter-spacing:.09em;margin-bottom:6px}
+.others h3 span{border:1px solid #dce5f0;border-radius:50%;width:32px;text-align:center;line-height:30px;font-size:17px}
+.others .demo{border:none}
+:focus-visible{outline:3px solid #538de3;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .others .project{transition:box-shadow .25s,border-color .25s}
+ .others .project:hover{border-color:#acc3e0;box-shadow:0 12px 26px #24496510}
+ .wave polyline{animation:traceIn 1.5s ease-out both;stroke-dasharray:550}
+ @keyframes traceIn{from{stroke-dashoffset:550}to{stroke-dashoffset:0}}
+}
+@media(max-width:920px){.intro p{max-width:74%}.wave{width:25%}}
+@media(max-width:720px){.intro{padding:20px 0}.intro p{max-width:none}.wave{display:none}.others .project{padding:15px}.others{gap:18px}nav button{padding:5px 8px}}
+@media(max-width:420px){.others .demo .bar{gap:6px}.others .demo button{padding:8px 5px}.others .demo{padding:10px}.others .demo .run{min-width:50px}}
