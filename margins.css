@@ -1,5 +1,6 @@
 #rail,#handnote,.ribbon{display:none}
 @media(min-width:1280px) and (min-height:460px){
+ header nav a[href^="#"]{display:none}
  #rail,#handnote,.ribbon{display:block;position:fixed}
  #rail,#handnote{top:46%;transform:translateY(-50%);z-index:2}
  #rail{left:calc((100% - 1046px)/4 - 53px);font:14px/1.4 "Segoe UI",sans-serif}
